@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anaglyphes — dossier DNMADE 1</title>
+<meta name="claude:search" content="Dossier de travail interactif pour étudiants de DNMADE première année sur l'anaglyphe rouge-cyan : histoire, usages scientifiques et artistiques, ateliers de réglage du décalage et du dosage des couleurs, méthode Photoshop et grille d'évaluation. L'étudiant remplit les champs puis exporte la page en PDF. Fiche pédagogique, cahier de recherche, stéréoscopie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1418);--ink:light-dark(#141a1f,#e9eef1);--soft:light-dark(#f2f5f6,#1a2128);--line:light-dark(#d5dcdf,#2d3740);--mut:light-dark(#56636c,#9fb0ba);--red:#e0242f;--cyan:#00a3c4;--acc:light-dark(#141a1f,#ffffff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,40px);font-weight:900}h3{font-size:20px;font-weight:800}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+p{max-width:70ch}.mut{color:var(--mut);font-size:14px}
+textarea,input,select{font:16px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{resize:vertical;min-height:88px;overflow:hidden}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--acc);background:var(--acc);color:var(--bg);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button.ghost,.btn.ghost{background:transparent;color:var(--ink)}
+label{font-weight:600;font-size:15px;display:block;margin:14px 0 6px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{:root{color-scheme:light}body{background:#fff;color:#000;font-size:11pt}.noprint{display:none!important}section{padding:18px 0;break-before:page}section.nobreak{break-before:auto}textarea,input,select{border:1px solid #999;background:#fff;color:#000}.card,.tool{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#10161b;color:#f3f6f7;padding:40px 0 48px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.ttl{font:900 clamp(44px,8vw,96px)/.95 Archivo,sans-serif;margin:8px 0 18px;color:#f3f6f7;text-shadow:-5px 0 0 var(--red),5px 0 0 var(--cyan)}
+.kick{font:600 15px Inter,sans-serif;color:#9fc2cc}
+header p{color:#cfd9dd}
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.who input{background:#1b242b;border-color:#33424c;color:#fff}
+.who label{color:#cfd9dd;margin-top:0}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.who{grid-template-columns:1fr 1fr}}
+@media print{header{background:#fff;color:#000;padding:0 0 12px}.ttl{color:#000;font-size:40pt}header p,.who label,.kick{color:#000}.who input{background:#fff;color:#000;border-color:#999}.hero svg{display:none}.hero{grid-template-columns:1fr}}
+</style>
+<header>
+ <div class="wrap hero">
+  <div>
+   <div class="kick">DNMADE 1re année · Recherche, analyse, synthèse, expérimentation</div>
+   <h1 class="ttl">L'anaglyphe</h1>
+   <p>Comment deux images, une rouge et une cyan, peuvent-elles produire du volume ? Ce dossier vous guide de l'histoire du procédé jusqu'à votre propre photographie en relief. Remplissez chaque champ, testez les outils, puis exportez la page en PDF pour la déposer sur l'ENT.</p>
+   <div class="who">
+    <div><label for="nom">Nom</label><input class="fld" id="nom" autocomplete="family-name"></div>
+    <div><label for="prenom">Prénom</label><input class="fld" id="prenom" autocomplete="given-name"></div>
+    <div><label for="groupe">Groupe</label><input class="fld" id="groupe"></div>
+    <div><label for="date">Date</label><input class="fld" id="date" type="date"></div>
+   </div>
+  </div>
+  <svg viewBox="0 0 520 300" role="img" aria-label="Lunettes anaglyphes rouge et cyan">
+   <defs><pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#24313a" stroke-width="1"/></pattern></defs>
+   <rect width="520" height="300" fill="url(#g)"/>
+   <g transform="translate(-7 0)" opacity=".85"><path d="M140 90 L250 90 L250 105 L270 105 L270 90 L380 90 L380 190 Q380 205 365 205 L290 205 Q270 205 268 180 L262 140 L258 140 L252 180 Q250 205 230 205 L155 205 Q140 205 140 190Z" fill="none" stroke="#e0242f" stroke-width="3"/></g>
+   <g transform="translate(7 0)" opacity=".85"><path d="M140 90 L250 90 L250 105 L270 105 L270 90 L380 90 L380 190 Q380 205 365 205 L290 205 Q270 205 268 180 L262 140 L258 140 L252 180 Q250 205 230 205 L155 205 Q140 205 140 190Z" fill="none" stroke="#00a3c4" stroke-width="3"/></g>
+   <path d="M130 80 L260 80 L260 95 L390 80 L390 190 Q390 215 365 215 L290 215 Q262 215 258 185 L256 150 L264 150 L262 185 Q258 215 230 215 L155 215 Q130 215 130 190Z" fill="none"/>
+   <rect x="150" y="98" width="98" height="98" rx="14" fill="#e0242f" opacity=".92"/>
+   <rect x="272" y="98" width="98" height="98" rx="14" fill="#00a3c4" opacity=".92"/>
+   <path d="M144 92 H254 V112 Q260 126 266 112 V92 H376 V200 H144Z" fill="none" stroke="#f3f6f7" stroke-width="6" stroke-linejoin="round"/>
+   <path d="M144 100 L40 80 M376 100 L480 80" stroke="#f3f6f7" stroke-width="6" stroke-linecap="round"/>
+   <text x="199" y="240" fill="#f3f6f7" font-family="Inter" font-size="15" text-anchor="middle">œil gauche</text>
+   <text x="321" y="240" fill="#f3f6f7" font-family="Inter" font-size="15" text-anchor="middle">œil droit</text>
+  </svg>
+ </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px 0;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font:600 14px Inter,sans-serif;padding:10px 12px;border-radius:8px}
+nav a:hover{background:var(--soft)}
+@media(max-width:900px){nav{position:static}}
+</style>
+<nav class="noprint"><div class="wrap scroll">
+ <a href="#decouvrir">1. Découvrir</a><a href="#histoire">2. Histoire</a><a href="#usages">3. Usages</a><a href="#synthese">4. Synthèse</a><a href="#prise">5. Prise de vue</a><a href="#atelier">6. Montage</a><a href="#dosage">7. Dosage</a><a href="#photoshop">8. Photoshop</a><a href="#production">9. Production</a><a href="#evaluation">10. Évaluation</a>
+</div></nav>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.q{background:var(--soft);border-radius:12px;padding:16px 18px;margin:14px 0}
+.q label{margin-top:0}
+.tag{display:inline-block;font:600 13px Inter,sans-serif;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut);margin-bottom:8px}
+</style>
+<section id="decouvrir" class="nobreak"><div class="wrap">
+ <span class="tag">Compétence : analyse</span>
+ <h2>1. Découvrir : pourquoi voit-on en relief ?</h2>
+ <div class="two">
+  <div>
+   <p>Nos yeux sont écartés d'environ 6,5 cm. Chacun reçoit donc une image légèrement différente du même monde : c'est la <b>disparité binoculaire</b>. Le cerveau fusionne ces deux images et en déduit la profondeur.</p>
+   <p>Toute image « 3D » repose sur le même principe : <b>présenter à chaque œil sa propre image</b>. L'anaglyphe le fait par la couleur : le filtre rouge laisse passer une image, le filtre cyan l'autre.</p>
+   <p class="mut">Faites l'expérience : tendez le bras, pouce levé, et fermez un œil puis l'autre. Le pouce « saute » par rapport au fond.</p>
+  </div>
+  <div>
+   <div class="q"><label for="d1">Définissez avec vos mots : stéréoscopie, disparité, stéréopsie.</label><textarea class="fld" id="d1"></textarea></div>
+   <div class="q"><label for="d2">Expérience du pouce : décrivez ce qui se passe et expliquez pourquoi.</label><textarea class="fld" id="d2"></textarea></div>
+   <div class="q"><label for="d3">Citez trois autres procédés pour séparer les images des deux yeux (lunettes ou non).</label><textarea class="fld" id="d3"></textarea></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:10px}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+.yr{font:900 44px/1 Archivo,sans-serif;margin-bottom:6px;text-shadow:-2px 0 0 var(--red),2px 0 0 var(--cyan)}
+.card ul{padding-left:18px;margin:6px 0 4px}.card li{margin:4px 0}
+.card textarea{margin-top:auto}
+.bar{height:6px;background:linear-gradient(90deg,var(--red),var(--cyan));border-radius:3px;margin:8px 0 22px}
+@media(max-width:900px){.tl{grid-template-columns:1fr}}
+</style>
+<section id="histoire"><div class="wrap">
+ <span class="tag">Compétences : recherche documentaire · analyse</span>
+ <h2>2. Histoire : de la stéréoscopie à l'âge d'or de la 3D</h2>
+ <p>Pour chaque étape, recherchez les réponses, puis notez dans la partie 4 les sources consultées. Une réponse sans source ne sera pas validée.</p>
+ <div class="bar"></div>
+ <div class="tl">
+  <div class="card">
+   <div class="yr">1838</div><h3>Sir Charles Wheatstone</h3>
+   <p class="mut">Le physicien présente à la Royal Society un appareil à miroirs : le stéréoscope.</p>
+   <ul><li>Comment fonctionne son stéréoscope à miroirs ? Faites un schéma (à joindre ou à décrire).</li><li>Pourquoi utilise-t-il des dessins et non des photographies ? (Indice : regardez la date de diffusion du daguerréotype.)</li><li>Qui perfectionne l'appareil ensuite (stéréoscope à lentilles) ?</li></ul>
+   <label for="h1">Vos réponses</label><textarea class="fld" id="h1"></textarea>
+  </div>
+  <div class="card">
+   <div class="yr">1891</div><h3>Louis Ducos du Hauron</h3>
+   <p class="mut">Pionnier français de la photographie en couleurs, il introduit l'épreuve stéréoscopique « anaglyphe ».</p>
+   <ul><li>Quel est le sens étymologique du mot <i>anaglyphe</i> ?</li><li>Quel lien entre ses recherches sur la trichromie et l'idée de séparer les images par la couleur ?</li><li>Quel avantage l'anaglyphe a-t-il sur le stéréoscope de Wheatstone ?</li></ul>
+   <label for="h2">Vos réponses</label><textarea class="fld" id="h2"></textarea>
+  </div>
+  <div class="card">
+   <div class="yr">1950s</div><h3>L'âge d'or</h3>
+   <p class="mut">Le cinéma et la bande dessinée misent sur le relief pour attirer le public face à la télévision.</p>
+   <ul><li>Trouvez le premier comic book en 3D (1953) : titre, personnage, auteurs.</li><li>Vérifiez : les films 3D de 1952-1954 étaient-ils projetés en anaglyphe ou en lumière polarisée ? Pourquoi l'anaglyphe survit-il dans l'imprimé ?</li><li>Pourquoi la mode retombe-t-elle si vite ?</li></ul>
+   <label for="h3">Vos réponses</label><textarea class="fld" id="h3"></textarea>
+  </div>
+ </div>
+</div></section>
+
+<section id="usages"><div class="wrap">
+ <span class="tag">Compétences : recherche documentaire · analyse</span>
+ <h2>3. Usages modernes : la science et la rue</h2>
+ <div class="two">
+  <div class="card">
+   <h3>Science : explorer Mars en relief</h3>
+   <p>Les sondes du programme Mariner sont les premières à photographier Mars de près. Plus tard, les agences spatiales publient des milliers d'anaglyphes du relief martien.</p>
+   <ul><li>Quelles missions Mariner ont visé Mars, et qu'ont-elles rapporté ?</li><li>Une sonde n'a qu'un objectif : comment obtient-on deux points de vue ? (deux passages, deux angles, deux caméras…)</li><li>À quoi sert le relief pour les scientifiques (choix d'un site d'atterrissage, mesure des pentes…) ?</li><li>Recherchez un anaglyphe de Mars Pathfinder (1997) ou d'un rover : quelle couleur correspond à l'œil gauche ?</li></ul>
+   <label for="u1">Vos réponses</label><textarea class="fld" id="u1"></textarea>
+  </div>
+  <div class="card">
+   <h3>Art : Insane51 et la « Double Exposure 3D »</h3>
+   <p>Le muraliste grec Insane51 (Stathis Tsavalias) peint deux images superposées, l'une en rouge, l'autre en cyan, sur des murs immenses.</p>
+   <ul><li>Décrivez une de ses œuvres : lieu, date, les deux images superposées et ce qu'elles racontent ensemble.</li><li>Son procédé produit-il vraiment du relief, ou sépare-t-il deux images différentes ? Comparez avec un anaglyphe photographique.</li><li>Cherchez son mur de Le Barcarès (Pyrénées-Orientales) : quel record lui est attribué ?</li></ul>
+   <label for="u2">Vos réponses</label><textarea class="fld" id="u2"></textarea>
+  </div>
+ </div>
+ <div class="q"><label for="u3">Analyse croisée : en quoi l'usage scientifique et l'usage artistique s'opposent-ils (but, rapport au réel, rôle du spectateur) ?</label><textarea class="fld" id="u3"></textarea></div>
+</div></section>
+
+<style>
+.src{width:100%;border-collapse:collapse;font-size:15px}
+.src th{text-align:left;font-weight:600;padding:6px;border-bottom:2px solid var(--ink)}
+.src td{padding:4px;vertical-align:top}
+.src input,.src select{padding:8px}
+.count{font:600 14px Inter;color:var(--mut)}
+.count.ok{color:#1d8a4a}
+</style>
+<section id="synthese"><div class="wrap">
+ <span class="tag">Compétences : recherche documentaire · synthèse</span>
+ <h2>4. Sources et synthèse</h2>
+ <h3>Vos sources</h3>
+ <p class="mut">Au moins 5 sources, de types différents (ouvrage, article, musée ou institution, site d'artiste, vidéo…). Indiquez la date de consultation.</p>
+ <table class="src stack"><thead><tr><th>Auteur ou organisme</th><th>Titre</th><th>Type</th><th>Lien ou référence</th><th>Consulté le</th><th class="noprint"></th></tr></thead><tbody id="srcBody"></tbody></table>
+ <p class="noprint"><button class="ghost" id="addSrc" type="button">+ Ajouter une source</button></p>
+ <h3 style="margin-top:28px">Synthèse rédigée</h3>
+ <p>En 200 à 300 mots, expliquez ce qu'est un anaglyphe, d'où il vient et pourquoi il continue d'intéresser scientifiques et artistes. Pas de copier-coller : reformulez.</p>
+ <textarea class="fld" id="syn" style="min-height:220px"></textarea>
+ <div class="count" id="synCount">0 mot</div>
+</div></section>
+
+<style>
+.tool{border:2px solid var(--ink);border-radius:16px;padding:20px;background:var(--bg)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 18px}
+.ctl label{display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--mut);font-weight:600}
+input[type=range]{padding:0;border:0;accent-color:var(--cyan);height:32px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
+.big{font:900 34px/1 Archivo,sans-serif}
+.res div{background:var(--soft);border-radius:12px;padding:14px}
+</style>
+<section id="prise"><div class="wrap">
+ <span class="tag">Compétence : expérimentation technique</span>
+ <h2>5. Prise de vue : quel écart entre les deux photos ?</h2>
+ <div class="two">
+  <div>
+   <p>On réalise deux photos du même sujet en déplaçant l'appareil <b>horizontalement</b>, sans le tourner ni changer de hauteur. L'écart entre les deux positions s'appelle la <b>base stéréoscopique</b>.</p>
+   <p><b>Règle du 1/30</b> : la base vaut environ 1/30 de la distance entre l'appareil et le premier plan. Sujet à 2 m → base d'environ 6,5 cm, l'écart des yeux.</p>
+   <p><b>Formule de Bercovitz</b> : plus précise, elle tient compte de l'arrière-plan et de la focale. Une base trop grande donne un effet « maquette » et des images impossibles à fusionner ; trop petite, l'image paraît plate.</p>
+   <p class="mut">Méthodes : appareil posé sur une règle ou un rail glissé de B cm ; « cha-cha » (on transfère le poids d'une jambe sur l'autre) pour un sujet immobile ; mode manuel pour garder exposition, mise au point et balance des blancs identiques sur les deux vues.</p>
+  </div>
+  <div class="tool">
+   <h3>Calculateur de base</h3>
+   <div class="ctl">
+    <div><label for="cN">Premier plan (m)</label><input class="fld" id="cN" type="number" min="0.2" step="0.1" value="2"></div>
+    <div><label for="cL">Arrière-plan (m)</label><input class="fld" id="cL" type="number" min="0.5" step="0.5" value="20"></div>
+    <div><label for="cF">Focale équivalent 24×36 (mm)</label><input class="fld" id="cF" type="number" min="10" step="1" value="35"></div>
+    <div><label for="cInf"><span>Arrière-plan à l'infini</span><input class="fld" id="cInf" type="checkbox" style="width:auto"></label></div>
+   </div>
+   <div class="res">
+    <div><div class="mut">Règle du 1/30</div><div class="big" id="r30">–</div></div>
+    <div><div class="mut">Bercovitz (déviation 1,2 mm)</div><div class="big" id="rB">–</div></div>
+   </div>
+   <svg id="bsvg" viewBox="0 0 560 170" style="width:100%;margin-top:12px" aria-label="Schéma vu du dessus"></svg>
+   <p class="mut" id="bNote"></p>
+  </div>
+ </div>
+ <div class="q"><label for="p1">Relevé : pour votre future photo, indiquez le sujet, les distances, la focale et la base choisie. Justifiez.</label><textarea class="fld" id="p1"></textarea></div>
+</div></section>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.stage{grid-template-columns:1fr}}
+canvas{width:100%;height:auto;border-radius:10px;background:#222;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.seg button{min-height:38px;padding:0 12px;font-size:14px;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.read{font-size:14px;background:var(--soft);border-radius:10px;padding:12px;margin-top:10px}
+.warn{color:var(--red);font-weight:600}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:14px}
+.shots figure{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px}
+.shots img{width:100%;border-radius:6px;display:block}
+.shots figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+</style>
+<section id="atelier"><div class="wrap">
+ <span class="tag">Compétence : expérimentation technique</span>
+ <h2>6. Atelier de montage : décalage et fenêtre stéréo</h2>
+ <p>Mettez vos lunettes (filtre <b style="color:var(--red)">rouge à gauche</b>, <b style="color:var(--cyan)">cyan à droite</b>). La scène de démonstration est générée ; vous pouvez la remplacer par vos deux photos.</p>
+ <div class="stage tool">
+  <div>
+   <canvas id="cv" width="960" height="600"></canvas>
+   <div class="read" id="readout"></div>
+  </div>
+  <div>
+   <h3>Source</h3>
+   <div class="seg" id="srcSeg"><button type="button" data-v="demo" aria-pressed="true">Scène démo</button><button type="button" data-v="photo" aria-pressed="false">Mes photos</button></div>
+   <div class="files noprint" id="fileBox" hidden>
+    <div><label for="fL">Photo gauche</label><input id="fL" type="file" accept="image/*"></div>
+    <div><label for="fR">Photo droite</label><input id="fR" type="file" accept="image/*"></div>
+   </div>
+   <div class="ctl" style="grid-template-columns:1fr">
+    <div id="baseBox"><label for="sBase">Base de prise de vue (simulation) <output id="oBase"></output></label><input class="fld" id="sBase" type="range" min="0" max="60" value="24"></div>
+    <div><label for="sDx">Décalage horizontal au montage <output id="oDx"></output></label><input class="fld" id="sDx" type="range" min="-60" max="60" value="0"></div>
+    <div><label for="sDy">Correction verticale <output id="oDy"></output></label><input class="fld" id="sDy" type="range" min="-20" max="20" value="0"></div>
+   </div>
+   <h3 style="margin-top:14px">Méthode de mélange</h3>
+   <div class="seg" id="modeSeg">
+    <button type="button" data-v="gris" aria-pressed="false">Gris</button><button type="button" data-v="demi" aria-pressed="true">Demi-couleur</button><button type="button" data-v="couleur" aria-pressed="false">Couleur</button><button type="button" data-v="opti" aria-pressed="false">Optimisé</button><button type="button" data-v="dubois" aria-pressed="false">Dubois</button>
+   </div>
+   <h3 style="margin-top:14px">Vue</h3>
+   <div class="seg" id="viewSeg"><button type="button" data-v="ana" aria-pressed="true">Anaglyphe</button><button type="button" data-v="L" aria-pressed="false">À travers le rouge</button><button type="button" data-v="R" aria-pressed="false">À travers le cyan</button></div>
+   <div class="seg noprint"><button type="button" id="swap" class="ghost">Inverser G/D</button><button type="button" id="keep">Ajouter au dossier</button><button type="button" id="dl" class="ghost">PNG</button></div>
+   <p class="mut" id="dlMsg"></p>
+  </div>
+ </div>
+ <div class="two" style="margin-top:18px">
+  <div class="q"><label for="a1">Augmentez la base : que devient le relief ? À partir de quand l'image devient-elle difficile à regarder ?</label><textarea class="fld" id="a1"></textarea></div>
+  <div class="q"><label for="a2">Faites varier le décalage horizontal : quel objet semble « posé sur la feuille » ? Que se passe-t-il si un objet qui sort de l'image est coupé par le bord ?</label><textarea class="fld" id="a2"></textarea></div>
+  <div class="q"><label for="a3">Comparez les cinq méthodes de mélange : avantages et défauts (couleurs, fantômes, fatigue visuelle).</label><textarea class="fld" id="a3"></textarea></div>
+  <div class="q"><label for="a4">Inversez gauche et droite : que se passe-t-il ? Pourquoi ?</label><textarea class="fld" id="a4"></textarea></div>
+ </div>
+ <h3>Mes essais retenus</h3>
+ <div class="shots" id="shots"><p class="mut">Cliquez « Ajouter au dossier » pour placer ici un essai, avec ses réglages.</p></div>
+</div></section>
+
+<style>
+.mire{position:relative;aspect-ratio:16/7;border-radius:12px;overflow:hidden;border:1px solid var(--line);display:grid;place-items:center}
+.mire span{position:absolute;font:900 clamp(40px,9vw,110px)/1 Archivo,sans-serif;mix-blend-mode:multiply}
+</style>
+<section id="dosage"><div class="wrap">
+ <span class="tag">Compétence : expérimentation technique</span>
+ <h2>7. Dosage des couleurs : chasser les fantômes</h2>
+ <div class="two">
+  <div>
+   <p>Un filtre n'est jamais parfait : un peu de l'image destinée à l'autre œil passe quand même. C'est le <b>fantôme</b> (ou diaphonie). Il dépend de l'écran, de l'encre, du papier et de vos lunettes : il faut donc régler à chaque fois.</p>
+   <p><b>Protocole</b> : lunettes sur le nez, fermez l'œil droit. Vous devez lire seulement GAUCHE. Si DROIT apparaît en fantôme, baissez l'encre rouge. Recommencez avec l'autre œil et l'encre cyan. Cherchez l'équilibre où les deux mots ont la même luminosité.</p>
+   <p class="mut">Les couleurs saturées (rouge vif, bleu pur) brillent dans un œil et disparaissent dans l'autre : c'est la « rivalité rétinienne ». Désaturer légèrement ces zones rend l'anaglyphe plus naturel.</p>
+  </div>
+  <div class="tool">
+   <div class="mire" id="mire"><span id="mG">GAUCHE</span><span id="mD">DROIT</span></div>
+   <div class="ctl" style="margin-top:12px">
+    <div><label for="mR">Encre rouge <output id="oR"></output></label><input class="fld" id="mR" type="range" min="0" max="100" value="100"></div>
+    <div><label for="mC">Encre cyan <output id="oC"></output></label><input class="fld" id="mC" type="range" min="0" max="100" value="100"></div>
+    <div><label for="mB">Fond <output id="oB"></output></label><input class="fld" id="mB" type="range" min="40" max="100" value="100"></div>
+   </div>
+  </div>
+ </div>
+ <div class="q"><label for="m1">Relevé : réglages retenus à l'écran, puis après impression d'un test. Expliquez les différences observées.</label><textarea class="fld" id="m1"></textarea></div>
+</div></section>
+
+<style>
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:14px}
+.steps input{width:26px;height:26px;margin:4px 0 0 6px;accent-color:var(--cyan)}
+.steps b{display:block;margin-bottom:2px}
+kbd{font:600 13px Inter;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--soft)}
+</style>
+<section id="photoshop"><div class="wrap">
+ <span class="tag">Compétence : expérimentation technique</span>
+ <h2>8. Concevoir le document final sous Photoshop</h2>
+ <p>Cochez chaque étape réalisée. Deux méthodes donnent le même résultat ; la première permet d'ajuster le décalage en direct.</p>
+ <div class="two">
+  <div>
+   <h3>Méthode A — Options de fusion (recommandée)</h3>
+   <ol class="steps" id="psA"></ol>
+  </div>
+  <div>
+   <h3>Méthode B — Couches</h3>
+   <ol class="steps" id="psB"></ol>
+   <h3 style="margin-top:22px">Finitions</h3>
+   <ol class="steps" id="psC"></ol>
+  </div>
+ </div>
+ <div class="q"><label for="ps1">Difficultés rencontrées et solutions trouvées.</label><textarea class="fld" id="ps1"></textarea></div>
+</div></section>
+
+<style>
+.drop{border:2px dashed var(--line);border-radius:14px;min-height:220px;display:grid;place-items:center;padding:12px;text-align:center}
+.drop img{max-width:100%;border-radius:8px}
+.srcs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+</style>
+<section id="production"><div class="wrap">
+ <span class="tag">Compétence : production</span>
+ <h2>9. Ma production : une photographie en relief</h2>
+ <p><b>Consigne</b> : réalisez une photographie anaglyphe (rouge-cyan) qui donne une impression de volume nette et confortable. Le sujet est libre mais doit exploiter la profondeur : un premier plan, un plan moyen, un arrière-plan. Joignez les deux vues sources.</p>
+ <div class="two">
+  <div>
+   <label for="fFinal">Anaglyphe final</label>
+   <div class="drop" id="dFinal"><span class="mut">Aucune image</span></div>
+   <input class="noprint" id="fFinal" type="file" accept="image/*" style="margin-top:8px">
+   <div class="srcs" style="margin-top:12px">
+    <div><label for="fS1">Vue gauche</label><div class="drop" id="dS1" style="min-height:120px"><span class="mut">–</span></div><input class="noprint" id="fS1" type="file" accept="image/*"></div>
+    <div><label for="fS2">Vue droite</label><div class="drop" id="dS2" style="min-height:120px"><span class="mut">–</span></div><input class="noprint" id="fS2" type="file" accept="image/*"></div>
+   </div>
+  </div>
+  <div>
+   <label for="pTitre">Titre</label><input class="fld" id="pTitre">
+   <label for="pInt">Note d'intention (sujet, choix de cadrage, effet recherché)</label><textarea class="fld" id="pInt"></textarea>
+   <label for="pTech">Fiche technique (appareil, focale, distances, base, décalage au montage, méthode de mélange, dosage)</label><textarea class="fld" id="pTech"></textarea>
+   <label for="pAuto">Regard critique : ce qui fonctionne, ce que vous amélioreriez</label><textarea class="fld" id="pAuto"></textarea>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.grid{width:100%;border-collapse:collapse;font-size:15px}
+.grid th,.grid td{border:1px solid var(--line);padding:10px;vertical-align:top;text-align:left}
+.grid thead th{background:var(--soft)}
+.grid select{padding:8px}
+.export{background:#10161b;color:#f3f6f7;border-radius:16px;padding:22px;margin-top:28px}
+.export button{background:#f3f6f7;color:#10161b;border-color:#f3f6f7}
+.export .ghost{background:transparent;color:#f3f6f7}
+.export p{color:#cfd9dd}
+</style>
+<section id="evaluation"><div class="wrap">
+ <span class="tag">Bilan</span>
+ <h2>10. Grille d'évaluation</h2>
+ <p>Positionnez-vous dans la colonne « Auto-évaluation ». La colonne « Enseignant » est complétée à la correction.</p>
+ <div class="scroll"><table class="grid stack">
+  <thead><tr><th>Compétence</th><th>Critères observables</th><th>Auto-évaluation</th><th>Enseignant</th></tr></thead>
+  <tbody id="evalBody"></tbody>
+ </table></div>
+ <p class="mut">Niveaux : 1 non acquis · 2 en cours d'acquisition · 3 acquis · 4 dépassé.</p>
+
+ <div class="export noprint">
+  <h3>Exporter mon dossier en PDF</h3>
+  <p>Cliquez sur le bouton, puis choisissez la destination « Enregistrer au format PDF ». Cochez « Graphiques d'arrière-plan » dans les options pour garder les couleurs. Si rien ne s'ouvre, utilisez <kbd>Ctrl</kbd>+<kbd>P</kbd> (ou <kbd>⌘</kbd>+<kbd>P</kbd> sur Mac), avec la page ouverte directement dans votre navigateur.</p>
+  <p>Nommez le fichier : NOM_Prenom_Anaglyphe.pdf, puis déposez-le sur l'ENT.</p>
+  <div class="seg"><button type="button" id="printBtn">Exporter en PDF</button><button type="button" class="ghost" id="clearBtn">Tout effacer</button></div>
+  <p id="saveMsg" class="mut" style="color:#9fc2cc"></p>
+ </div>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const KEY='anaglyphe-dnmade-v1';
+let state={f:{},src:[],shots:[],img:{}};
+
+/* ---------- Photoshop steps ---------- */
+const PS={
+psA:[["Préparer les deux vues","Ouvrez les photos gauche et droite. Vérifiez qu'elles ont exactement la même taille (Image › Taille de l'image)."],
+["Superposer","Avec l'outil Déplacement (V), glissez la vue droite sur la vue gauche en maintenant Maj pour la centrer. Le calque du dessus doit être la vue droite."],
+["Filtrer les couches","Double-cliquez sur le calque du dessus › Style de calque › Options de fusion › Fusion avancée › Couches : décochez R. Le rouge vient de la vue gauche, le vert et le bleu (cyan) de la vue droite."],
+["Aligner verticalement","Choisissez un point net du sujet. Avec les flèches ↑ ↓ (Maj = 10 px), supprimez tout décalage vertical : il rend la fusion pénible."],
+["Placer la fenêtre","Avec ← →, réglez le décalage horizontal : l'objet sans frange colorée sera au niveau de la feuille. Ce qui est devant sort de l'image, ce qui est derrière s'enfonce. Vérifiez avec les lunettes."],
+["Recadrer","Outil Recadrage (C) : supprimez les bords où les deux vues ne se superposent pas. Évitez qu'un objet en avant de la feuille soit coupé par le cadre."]],
+psB:[["Couche rouge de la vue gauche","Dans la vue gauche, Fenêtre › Couches, sélectionnez Rouge, puis Ctrl+A et Ctrl+C."],
+["Coller dans la vue droite","Dans la vue droite, sélectionnez la couche Rouge et Ctrl+V. Revenez sur RVB pour voir l'anaglyphe."],
+["Ajuster le décalage","Toujours sur la couche Rouge, utilisez l'outil Déplacement et les flèches pour aligner puis placer la fenêtre."]],
+psC:[["Atténuer les couleurs saturées","Calque de réglage Teinte/Saturation : baissez la saturation des rouges et des bleus purs pour limiter la rivalité rétinienne (méthode « demi-couleur »)."],
+["Équilibrer les luminosités","Calque Niveaux ou Courbes par couche : rapprochez la luminosité de l'image rouge et de l'image cyan, avec la mire de la partie 7 comme repère."],
+["Exporter et tester","Fichier › Exporter › Exporter sous, en JPEG qualité haute, profil sRGB. Imprimez un test : l'encre change le dosage, réajustez si besoin."]]
+};
+for(const k in PS)$(k).innerHTML=PS[k].map((s,i)=>`<li><input type="checkbox" class="fld" id="${k}${i}" aria-label="${s[0]}"><div><b>${s[0]}</b>${s[1]}</div></li>`).join('');
+
+/* ---------- Evaluation grid ---------- */
+const EV=[["Recherche documentaire","Au moins 5 sources variées et fiables, correctement référencées et datées ; réponses justifiées par les sources."],
+["Analyse","Comprend le principe de la vision binoculaire ; compare les usages (science / art) ; repère les limites du procédé et les vérifie."],
+["Synthèse","Texte de 200 à 300 mots, reformulé, structuré, vocabulaire précis (disparité, base, fenêtre, diaphonie)."],
+["Expérimentation technique","Relevés précis dans les ateliers ; choix de base et de décalage justifiés ; dosage testé à l'écran et à l'impression."],
+["Production","Anaglyphe lisible et confortable, effet de profondeur réel, cadrage pensé ; note d'intention et fiche technique complètes."]];
+$('evalBody').innerHTML=EV.map((e,i)=>`<tr><td><b>${e[0]}</b></td><td>${e[1]}</td><td><select class="fld" id="ev${i}" aria-label="Auto-évaluation ${e[0]}"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td><td></td></tr>`).join('');
+
+/* ---------- Sources table ---------- */
+const TYPES=['Ouvrage','Article','Musée / institution','Site d\'artiste','Agence spatiale','Vidéo','Autre'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function drawSrc(){
+ if(!state.src.length)state.src=[{},{},{}];
+ $('srcBody').innerHTML=state.src.map((s,i)=>`<tr>
+ <td><input data-i="${i}" data-k="a" value="${esc(s.a)}" aria-label="Auteur"></td>
+ <td><input data-i="${i}" data-k="t" value="${esc(s.t)}" aria-label="Titre"></td>
+ <td><select data-i="${i}" data-k="y" aria-label="Type"><option value=""></option>${TYPES.map(t=>`<option ${s.y===t?'selected':''}>${esc(t)}</option>`).join('')}</select></td>
+ <td><input data-i="${i}" data-k="u" value="${esc(s.u)}" aria-label="Lien"></td>
+ <td><input data-i="${i}" data-k="d" type="date" value="${esc(s.d)}" aria-label="Date de consultation"></td>
+ <td class="noprint"><button type="button" class="ghost" data-del="${i}" aria-label="Supprimer la ligne">×</button></td></tr>`).join('');
+}
+$('srcBody').addEventListener('input',e=>{const t=e.target;if(t.dataset.k){state.src[+t.dataset.i][t.dataset.k]=t.value;save()}});
+$('srcBody').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!==undefined){state.src.splice(+d,1);drawSrc();save()}});
+$('addSrc').onclick=()=>{state.src.push({});drawSrc();save()};
+
+/* ---------- Fields, autosave ---------- */
+const fields=()=>[...document.querySelectorAll('.fld')];
+const val=e=>e.type==='checkbox'?e.checked:e.value;
+function grow(t){t.style.height='auto';t.style.height=t.scrollHeight+4+'px'}
+let tm;
+function save(){
+ fields().forEach(e=>state.f[e.id]=val(e));
+ clearTimeout(tm);tm=setTimeout(()=>{
+  try{localStorage.setItem(KEY,JSON.stringify(state));$('saveMsg').textContent='Enregistré automatiquement dans ce navigateur.'}
+  catch(err){try{localStorage.setItem(KEY,JSON.stringify({...state,img:{},shots:[]}));$('saveMsg').textContent='Textes enregistrés (images trop lourdes pour la sauvegarde automatique : exportez votre PDF avant de fermer).'}catch(e2){}}
+ },400);
+}
+document.addEventListener('input',e=>{if(e.target.classList.contains('fld')){if(e.target.tagName==='TEXTAREA')grow(e.target);save();if(e.target.id==='syn')words()}});
+document.addEventListener('change',e=>{if(e.target.classList.contains('fld'))save()});
+function words(){const n=($('syn').value.trim().match(/\S+/g)||[]).length;const c=$('synCount');c.textContent=n+' mot'+(n>1?'s':'')+' (objectif : 200 à 300)';c.className='count'+(n>=200&&n<=300?' ok':'')}
+
+/* ---------- Base calculator ---------- */
+function calc(){
+ const N=parseFloat($('cN').value)||0,F=parseFloat($('cF').value)||35,inf=$('cInf').checked;
+ let L=parseFloat($('cL').value)||0;$('cL').disabled=inf;
+ const P=1.2,n=N*1000,l=L*1000;
+ const b30=N/30*100;
+ let bb=inf?P*(n/F-.5):(l>n?P/(l-n)*(l*n/F-(l+n)/2):NaN);
+ $('r30').textContent=b30.toFixed(1)+' cm';
+ $('rB').textContent=isFinite(bb)&&bb>0?(bb/10).toFixed(1)+' cm':'–';
+ $('bNote').textContent=!inf&&l<=n?'L’arrière-plan doit être plus loin que le premier plan.':(isFinite(bb)&&bb/10<b30*.6?'Arrière-plan proche : Bercovitz autorise moins que le 1/30.':(isFinite(bb)&&bb/10>b30*1.4?'Focale courte ou profondeur faible : la base peut être plus grande que le 1/30.':'Les deux méthodes concordent à peu près : gardez la plus petite valeur par prudence.'));
+ const B=isFinite(bb)&&bb>0?bb/10:b30;
+ const gap=Math.min(160,Math.max(14,B*3));
+ const cx=280,cy=150,ny=86,fy=18;
+ $('bsvg').innerHTML=`<line x1="${cx-gap/2}" y1="${cy}" x2="${cx}" y2="${ny}" stroke="#e0242f" stroke-width="2"/><line x1="${cx+gap/2}" y1="${cy}" x2="${cx}" y2="${ny}" stroke="#00a3c4" stroke-width="2"/>
+ <line x1="${cx-gap/2}" y1="${cy}" x2="${cx}" y2="${fy}" stroke="#e0242f" stroke-dasharray="4 4"/><line x1="${cx+gap/2}" y1="${cy}" x2="${cx}" y2="${fy}" stroke="#00a3c4" stroke-dasharray="4 4"/>
+ <rect x="${cx-gap/2-12}" y="${cy-6}" width="24" height="14" rx="3" fill="currentColor"/><rect x="${cx+gap/2-12}" y="${cy-6}" width="24" height="14" rx="3" fill="currentColor"/>
+ <circle cx="${cx}" cy="${ny}" r="9" fill="currentColor"/><rect x="${cx-60}" y="${fy-8}" width="120" height="10" fill="currentColor" opacity=".35"/>
+ <text x="${cx+16}" y="${ny+4}" font-size="13" fill="currentColor">premier plan · ${N} m</text>
+ <text x="${cx+66}" y="${fy+2}" font-size="13" fill="currentColor">arrière-plan · ${inf?'∞':L+' m'}</text>
+ <text x="${cx}" y="${cy+20}" font-size="13" text-anchor="middle" fill="currentColor">base B ≈ ${B.toFixed(1)} cm (schéma non à l'échelle)</text>`;
+ $('bsvg').style.color='var(--ink)';
+}
+['cN','cL','cF','cInf'].forEach(i=>$(i).addEventListener('input',calc));
+
+/* ---------- Anaglyph workshop ---------- */
+const cv=$('cv'),ctx=cv.getContext('2d',{willReadFrequently:true});
+const offL=document.createElement('canvas'),offR=document.createElement('canvas');
+let src='demo',mode='demi',view='ana',swap=false,photoL=null,photoR=null;
+function seg(id,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v)})}
+seg('srcSeg',v=>{src=v;$('fileBox').hidden=v!=='photo';$('baseBox').style.opacity=v==='photo'?.4:1;$('sBase').disabled=v==='photo';prep()});
+seg('modeSeg',v=>{mode=v;render()});
+seg('viewSeg',v=>{view=v;render()});
+$('swap').onclick=()=>{swap=!swap;$('swap').textContent=swap?'Remettre G/D':'Inverser G/D';render()};
+
+function scene(c,e,s){
+ const W=960,H=600,g=c.getContext('2d');c.width=W;c.height=H;
+ const X=(x,p)=>x+e*p*s/2;
+ let gr=g.createLinearGradient(0,0,0,330);gr.addColorStop(0,'#8fb4c9');gr.addColorStop(1,'#e6ecee');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ g.fillStyle='#f6f8f9';[[180,80,60],[560,60,80],[820,110,50]].forEach(([x,y,r])=>{g.beginPath();g.ellipse(X(x,1.2),y,r*1.6,r*.5,0,0,7);g.fill()});
+ g.fillStyle='#7c879b';g.beginPath();g.moveTo(X(-40,1),330);[[100,190],[230,260],[380,170],[520,250],[660,180],[820,240],[1000,200]].forEach(([x,y])=>g.lineTo(X(x,1),y));g.lineTo(X(1000,1),330);g.fill();
+ g.fillStyle='#6d9268';g.beginPath();g.moveTo(X(-40,.75),330);[[150,280],[320,300],[480,270],[700,295],[880,275],[1000,290]].forEach(([x,y])=>g.lineTo(X(x,.75),y));g.lineTo(X(1000,.75),330);g.fill();
+ for(let y=330,r=0;y<H;r++){const h=8+r*3,p=.7-((y-330)/(H-330))*1.1,tw=40+r*14;
+  for(let i=-3;i*tw<W+tw*3;i++){g.fillStyle=(i+r)%2?'#c8b289':'#a88f64';g.fillRect(X(i*tw-(r%2)*tw/2,p),y,tw+1,h+1)}y+=h}
+ [[120,.45,1],[300,.38,.9],[760,.4,1.1],[880,.3,1.2]].forEach(([x,p,k])=>{const bx=X(x,p),by=330+70*p*0+40;g.fillStyle='#6b4a32';g.fillRect(bx-6*k,330-10,12*k,60*k);g.fillStyle='#4c7a3c';g.beginPath();g.ellipse(bx,330-40*k,44*k,60*k,0,0,7);g.fill();g.fillStyle='#5e9149';g.beginPath();g.ellipse(bx-12*k,330-58*k,22*k,26*k,0,0,7);g.fill()});
+ const px=X(470,0);g.fillStyle='#5b5f66';g.fillRect(px-4,330,8,120);g.fillStyle='#efe4c6';g.strokeStyle='#33373d';g.lineWidth=5;g.fillRect(px-120,250,240,100);g.strokeRect(px-120,250,240,100);
+ g.fillStyle='#2f3a44';g.font='900 46px Archivo, sans-serif';g.textAlign='center';g.fillText('DNMADE',px,318);
+ const sx=X(640,-.6),sy=470;g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(X(640,-.45),548,90,18,0,0,7);g.fill();
+ const rg=g.createRadialGradient(sx-30,sy-35,10,sx,sy,85);rg.addColorStop(0,'#f2e7b8');rg.addColorStop(.5,'#c9a24a');rg.addColorStop(1,'#6e5420');g.fillStyle=rg;g.beginPath();g.arc(sx,sy,82,0,7);g.fill();
+ const cx2=X(260,-.3);g.fillStyle='#8c7bb0';g.fillRect(cx2-55,430,110,110);g.fillStyle='#a796c8';g.beginPath();g.moveTo(cx2-55,430);g.lineTo(cx2-30,410);g.lineTo(cx2+80,410);g.lineTo(cx2+55,430);g.fill();g.fillStyle='#6e5f92';g.beginPath();g.moveTo(cx2+55,430);g.lineTo(cx2+80,410);g.lineTo(cx2+80,520);g.lineTo(cx2+55,540);g.fill();
+}
+function fit(img,c,W,H){c.width=W;c.height=H;c.getContext('2d').drawImage(img,0,0,W,H)}
+function prep(){
+ if(src==='demo'){const s=+$('sBase').value;scene(offL,-1,s);scene(offR,1,s)}
+ else if(photoL&&photoR){const W=Math.min(1200,photoL.naturalWidth),H=Math.round(W*photoL.naturalHeight/photoL.naturalWidth);fit(photoL,offL,W,H);fit(photoR,offR,W,H)}
+ else{offL.width=offR.width=960;offL.height=offR.height=600;[offL,offR].forEach(c=>{const g=c.getContext('2d');g.fillStyle='#333';g.fillRect(0,0,960,600);g.fillStyle='#ddd';g.font='600 28px Inter, sans-serif';g.textAlign='center';g.fillText('Chargez la photo gauche et la photo droite',480,300)})}
+ render();
+}
+function loadImg(input,cb){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>cb(im,r.result);im.src=r.result};r.readAsDataURL(f)}
+$('fL').onchange=()=>loadImg($('fL'),im=>{photoL=im;prep()});
+$('fR').onchange=()=>loadImg($('fR'),im=>{photoR=im;prep()});
+const DL=[[.456,.5,.176],[-.04,-.038,-.016],[-.015,-.021,-.005]],DR=[[-.043,-.088,-.002],[.378,.734,-.018],[-.072,-.113,1.226]];
+let raf=0;
+function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}
+function draw(){
+ const W=offL.width,H=offL.height;cv.width=W;cv.height=H;
+ const A=(swap?offR:offL).getContext('2d').getImageData(0,0,W,H).data,B=(swap?offL:offR).getContext('2d').getImageData(0,0,W,H).data;
+ const dx=+$('sDx').value,dy=+$('sDy').value,gR=(+$('mR').value)/100,gC=(+$('mC').value)/100;
+ const out=ctx.createImageData(W,H),o=out.data;
+ for(let y=0;y<H;y++){const yy=y+dy;for(let x=0;x<W;x++){const i=(y*W+x)*4,xx=x+dx;let r2=40,g2=40,b2=40;
+  if(xx>=0&&xx<W&&yy>=0&&yy<H){const j=(yy*W+xx)*4;r2=B[j];g2=B[j+1];b2=B[j+2]}
+  const r1=A[i],g1=A[i+1],b1=A[i+2];let R,G,Bl;
+  if(mode==='couleur'){R=r1;G=g2;Bl=b2}
+  else if(mode==='gris'){R=.299*r1+.587*g1+.114*b1;G=Bl=.299*r2+.587*g2+.114*b2}
+  else if(mode==='demi'){R=.299*r1+.587*g1+.114*b1;G=g2;Bl=b2}
+  else if(mode==='opti'){R=.7*g1+.3*b1;G=g2;Bl=b2}
+  else{R=DL[0][0]*r1+DL[0][1]*g1+DL[0][2]*b1+DR[0][0]*r2+DR[0][1]*g2+DR[0][2]*b2;G=DL[1][0]*r1+DL[1][1]*g1+DL[1][2]*b1+DR[1][0]*r2+DR[1][1]*g2+DR[1][2]*b2;Bl=DL[2][0]*r1+DL[2][1]*g1+DL[2][2]*b1+DR[2][0]*r2+DR[2][1]*g2+DR[2][2]*b2}
+  R*=gR;G*=gC;Bl*=gC;
+  if(view==='L'){R=G=Bl=R}else if(view==='R'){R=G=Bl=(G+Bl)/2}
+  o[i]=R;o[i+1]=G;o[i+2]=Bl;o[i+3]=255}}
+ ctx.putImageData(out,0,0);readout();
+}
+function readout(){
+ const W=offL.width,dx=+$('sDx').value,s=+$('sBase').value;
+ $('oBase').textContent=s+' px';$('oDx').textContent=(dx>0?'+':'')+dx+' px';$('oDy').textContent=$('sDy').value+' px';
+ let t;
+ if(src==='demo'){const far=s*1.2+dx,near=-.6*s+dx,pc=v=>(v/W*100).toFixed(1)+' %';
+  const bad=Math.abs(far)/W>.034||Math.abs(near)/W>.034;
+  t=`Parallaxe du fond : <b>${far.toFixed(0)} px</b> (${pc(far)} de la largeur) · premier plan (sphère) : <b>${near.toFixed(0)} px</b> (${pc(near)}). Le panneau « DNMADE » est ${dx===0?'<b>au niveau de la feuille</b>':(dx>0?'derrière la feuille':'devant la feuille')}. `+(bad?'<span class="warn">Au-delà d’environ 1/30 de la largeur, la fusion devient fatigante.</span>':'Parallaxes dans la zone confortable (moins de 1/30 de la largeur).');}
+ else t=`Décalage appliqué : ${dx} px horizontal, ${$('sDy').value} px vertical. Repérez le point sans frange colorée : c'est le plan de la feuille.`;
+ $('readout').innerHTML=t;
+}
+['sBase'].forEach(i=>$(i).addEventListener('input',prep));
+['sDx','sDy'].forEach(i=>$(i).addEventListener('input',render));
+const settings=()=>`${src==='demo'?'Scène démo, base '+$('sBase').value+' px':'Mes photos'} · décalage ${$('sDx').value} px / ${$('sDy').value} px · ${({gris:'gris',demi:'demi-couleur',couleur:'couleur',opti:'optimisé',dubois:'Dubois'})[mode]} · rouge ${$('mR').value} % · cyan ${$('mC').value} %${swap?' · G/D inversés':''}`;
+function drawShots(){
+ $('shots').innerHTML=state.shots.length?state.shots.map((s,i)=>`<figure><img src="${s.u}" alt="Essai ${i+1}"><figcaption>${esc(s.c)}</figcaption><button type="button" class="ghost noprint" data-rm="${i}" style="min-height:36px;margin-top:6px">Retirer</button></figure>`).join(''):'<p class="mut">Cliquez « Ajouter au dossier » pour placer ici un essai, avec ses réglages.</p>';
+}
+$('shots').addEventListener('click',e=>{const r=e.target.dataset.rm;if(r!==undefined){state.shots.splice(+r,1);drawShots();save()}});
+$('keep').onclick=()=>{const c=document.createElement('canvas'),k=Math.min(1,700/cv.width);c.width=cv.width*k;c.height=cv.height*k;c.getContext('2d').drawImage(cv,0,0,c.width,c.height);
+ if(state.shots.length>=6)state.shots.shift();state.shots.push({u:c.toDataURL('image/jpeg',.82),c:settings()});drawShots();save()};
+$('dl').onclick=()=>{try{const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='anaglyphe.png';document.body.appendChild(a);a.click();a.remove();$('dlMsg').textContent='Si le téléchargement ne démarre pas, faites un clic droit sur l’image › Enregistrer l’image sous.'}catch(e){$('dlMsg').textContent='Clic droit sur l’image › Enregistrer l’image sous.'}};
+
+/* ---------- Mire ---------- */
+function mire(){
+ const a=+$('mR').value/100,b=+$('mC').value/100,f=+$('mB').value/100,bg=Math.round(255*f);
+ $('mire').style.background=`rgb(${bg},${bg},${bg})`;
+ $('mD').style.color=`rgb(255,${Math.round(255*(1-a))},${Math.round(255*(1-a))})`;
+ $('mG').style.color=`rgb(${Math.round(255*(1-b))},255,255)`;
+ $('mD').style.transform='translateX(6%)';$('mG').style.transform='translateX(-6%)';
+ $('oR').textContent=$('mR').value+' %';$('oC').textContent=$('mC').value+' %';$('oB').textContent=$('mB').value+' %';
+}
+['mR','mC','mB'].forEach(i=>$(i).addEventListener('input',()=>{mire();render()}));
+
+/* ---------- Production images ---------- */
+function setImg(k,dropId,url){state.img[k]=url;$(dropId).innerHTML=url?`<img src="${url}" alt="">`:'<span class="mut">Aucune image</span>'}
+[['final','dFinal','fFinal',1600],['s1','dS1','fS1',800],['s2','dS2','fS2',800]].forEach(([k,d,f,max])=>{
+ $(f).onchange=()=>loadImg($(f),im=>{const c=document.createElement('canvas'),s=Math.min(1,max/im.naturalWidth);c.width=im.naturalWidth*s;c.height=im.naturalHeight*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);setImg(k,d,c.toDataURL('image/jpeg',.88));save()});
+});
+
+/* ---------- Print / clear ---------- */
+$('printBtn').onclick=()=>{fields().forEach(e=>{if(e.tagName==='TEXTAREA')grow(e)});try{window.print()}catch(e){}};
+window.addEventListener('beforeprint',()=>fields().forEach(e=>{if(e.tagName==='TEXTAREA')grow(e)}));
+let armed=false;
+$('clearBtn').onclick=()=>{if(!armed){armed=true;$('clearBtn').textContent='Confirmer : tout effacer';setTimeout(()=>{armed=false;$('clearBtn').textContent='Tout effacer'},4000);return}
+ try{localStorage.removeItem(KEY)}catch(e){}state={f:{},src:[],shots:[],img:{}};apply();$('clearBtn').textContent='Tout effacer';armed=false};
+
+/* ---------- Boot ---------- */
+function apply(){
+ fields().forEach(e=>{const v=state.f[e.id];if(v!==undefined){if(e.type==='checkbox')e.checked=v;else e.value=v}else if(e.type==='checkbox')e.checked=false;else if(e.type!=='range'&&e.type!=='number')e.value=''});
+ fields().forEach(e=>{if(e.tagName==='TEXTAREA')grow(e)});
+ drawSrc();drawShots();setImg('final','dFinal',state.img.final);setImg('s1','dS1',state.img.s1);setImg('s2','dS2',state.img.s2);
+ words();calc();mire();prep();
+}
+function start(d){
+ let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+ const base=(d&&d.f)?d:saved;
+ if(base){state={f:base.f||{},src:base.src||[],shots:base.shots||(saved&&saved.shots)||[],img:base.img||(saved&&saved.img)||{}}}
+ apply();
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({f:state.f,src:state.src}));
+hot?.ready?hot.ready(start):start(hot?.data??null);
+}
+</script>
+</body>
+</html>
